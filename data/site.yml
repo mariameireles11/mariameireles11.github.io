@@ -43,8 +43,8 @@ home:
       label: "designing tools for expert users"
     - value: "15+"
       label: "initiatives as the sole designer"
-    - value: "Still live"
-      label: "my learning tool for the UK smart-meter network"
+    - value: "In daily use"
+      label: "my tools at Blip, Farfetch and DCC, improved with live user feedback"
   photo: "images/home/photo.jpg"
   featured: [research-hub, bet-management-ui, rules-engine, dcc-boxed]
   more: [farfetch, live-ops]
@@ -69,7 +69,7 @@ home:
   small_things: "Also: ceramics (I *try*), yoga and learning Japanese."
 
 journey:
-  intro: "Seven years designing tools for expert users, newest first."
+  intro: "Newest first: from energy networks to e-commerce back offices to real-time trading."
   companies:
     - name: "Blip, from Flutter"
       dates: "2024 – today"
