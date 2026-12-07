@@ -4,7 +4,7 @@ subtitle: "Fiction, and UX analysis of games."
 ---
 
 <div class="feature" markdown="1">
-<figure markdown="1">![Illustration of my first book, Nem todos os pássaros querem voar](images/writing/book.svg)</figure>
+<figure class="book" markdown="1">![Cover of my first book, Nem todos os pássaros querem voar, published as Carmo by Cordel d'Prata](images/writing/book.jpg)</figure>
 <div markdown="1">
 ## My first book
 
