@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules Engine · Maria Meireles, Product Designer</title>
+<meta name="description" content="A rules engine that lets operators set up risky actions quickly and safely, starting with one real job.">
+<meta property="og:title" content="Rules Engine · Maria Meireles">
+<meta property="og:description" content="A rules engine that lets operators set up risky actions quickly and safely, starting with one real job.">
+<link rel="preload" href="/assets/fonts/shippori-mincho-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232e4b71'/><text x='16' y='21' font-family='Georgia' font-size='14' fill='%23fbf6ec' text-anchor='middle'>MM</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/"><span class="seal" aria-hidden="true">MM</span><span>Maria Meireles</span></a>
+    <nav aria-label="Main">
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/writing.html">Writing</a>
+      <a href="/assets/Maria-Meireles-Product-Designer-CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap case-head">
+  <a class="back" href="/work/">← Work Journey</a>
+  <p class="kicker">Blip, from Flutter · Rules engine</p>
+  <h1 class="display">Making high-risk operations repeatable</h1>
+  <p class="intro muted">A rules engine that lets operators set up risky actions quickly and safely, starting with one real job.</p>
+</section>
+
+
+<div class="wrap"><img class="hero-shot" src="/images/rules-engine/cover.png" alt=""></div>
+
+
+<div class="wrap case-layout">
+  <aside class="details" aria-label="Project details">
+    <dl>
+      <div><dt>Context</dt><dd>Internal tools for trading and risk teams that manage thousands of live markets</dd></div>
+      <div><dt>My role</dt><dd>Product Designer, end to end: discovery, information architecture, interaction design, UI and handoff</dd></div>
+      <div><dt>Team</dt><dd>Product owner, product manager and engineers</dd></div>
+      
+      
+    </dl>
+    <div class="outcome">
+      <span class="outcome-label">Outcome</span>
+      <p>An MVP delivered in milestones, with success metrics defined before launch (time on task under 2 minutes), and a structure that lets other designers add new actions with low effort for design and engineering.</p>
+    </div>
+  </aside>
+
+  <article class="prose">
+    <h2 id="the-problem">The problem</h2>
+<p>When something goes wrong in live trading, such as a data error or a disputed result, operators have to act fast: void bets placed in a time window, stop results from being settled automatically, or suspend markets.</p>
+<p>These actions were manual, repetitive and risky. A wrong selection could affect thousands of customers, and some fixes needed help from engineering.</p>
+<p><strong>How might we let operators set up these actions themselves, quickly and safely, and later automate the ones they repeat?</strong></p>
+<h2 id="discovery">Discovery</h2>
+<p>I started by learning how other tools structure automation. I benchmarked Zapier, Make, Power Automate, Camunda, Tray.io and Notion database automations, comparing how they handle triggers, filters, paths, loops, testing and versioning.</p>
+<p>Then I looked inward: how operators already worked around the problem, which internal tools they used, and which real cases came up again and again in meetings with the product owner and the team.</p>
+<p><strong>The most important insight:</strong> operators think in the sports hierarchy, from sport to event to market to selection, not in database filters. Any rule builder had to speak their language.</p>
+<figure>
+<p><img alt="Discovery: competitor benchmark and use cases" src="/images/rules-engine/01.png" /></p>
+</figure>
+<h2 id="information-architecture">Information architecture</h2>
+<p>With the benchmark and the use cases, I defined a simple model for a rule:</p>
+<p class="rule">Trigger → filters → action → (optional) paths → fail-safe → test → publish</p>
+
+<p>and a list of rules showing who created each one, its state, the apps it impacts and when it was created. This gave the team a shared vocabulary before we drew any screens.</p>
+<figure>
+<p><img alt="The rule model, from creating a rule to publishing it" src="/images/rules-engine/02.png" /></p>
+</figure>
+<h2 id="decisions">Decisions</h2>
+<h3 id="1-start-with-one-action-not-a-full-rules-engine">1. Start with one action, not a full rules engine</h3>
+<p>A complete rules engine was too big for a first release. We started with one high-value action, <strong>voiding bets by time range</strong>, and delivered it in milestones. It let us test the hardest parts first: the hierarchy picker and the safety patterns.</p>
+<h3 id="2-build-it-so-the-next-action-is-easy">2. Build it so the next action is easy</h3>
+<p>I designed the rule model, components and patterns so they could be reused for any new action, not only the first one. After the MVP, other designers could add new actions with low effort, and engineering could build them on the same foundations instead of starting from scratch.</p>
+<div class="gallery">
+<figure>
+<p><img alt="The first action" src="/images/rules-engine/03.png" /></p>
+</figure>
+<figure>
+<p><img alt="A later action built on the same patterns" src="/images/rules-engine/04.png" /></p>
+</figure>
+</div>
+<h3 id="3-a-multi-level-picker-that-follows-the-hierarchy">3. A multi-level picker that follows the hierarchy</h3>
+<p>Operators choose from the top of the hierarchy down to a single selection in one popover, or search directly by ID. The field shows a pending state until they confirm, and long paths show in full on hover. Separate dropdowns for each level made people lose context.</p>
+<figure>
+<p><img alt="The multi-level hierarchy picker" src="/images/rules-engine/05.png" /></p>
+</figure>
+<h3 id="4-a-dual-list-for-markets-with-clear-rules">4. A dual list for markets, with clear rules</h3>
+<p>All markets on the left, selected markets on the right, with "send all" and one-by-one controls. Selection-level actions are limited to one market, and tooltips explain why.</p>
+<figure>
+<p><img alt="The dual-list market selector" src="/images/rules-engine/06.png" /></p>
+</figure>
+<h3 id="5-safety-by-design">5. Safety by design</h3>
+<p>All actions have a summary on the right that tells the user what has been selected so far. And even after clicking to apply the action, every action ends in a confirmation that repeats exactly what will change and where. Riskier actions get an extra question, and the kill switch gets a clear warning.</p>
+<figure>
+<p><img alt="The summary panel and confirmation" src="/images/rules-engine/07.png" /></p>
+</figure>
+<h3 id="6-a-segmented-control-not-a-toggle">6. A segmented control, not a toggle</h3>
+<p>Operators work across two catalogues. They are two equal options, not an on/off state, so I chose a segmented control: both options stay visible, neither looks like the default, and the choice is always explicit.</p>
+<h2 id="measuring-success">Measuring success</h2>
+<p>Before launch, I defined with the PM how we would know it worked:</p>
+<ul>
+<li>Time on task under 2 minutes, from creating the task to confirmation;</li>
+<li>Results consistent across both catalogues;</li>
+<li>How people find events: by ID or by browsing the hierarchy.</li>
+</ul>
+<h2 id="final-thoughts">Final thoughts</h2>
+<p>I was able to learn to:</p>
+<ul>
+<li><strong>Learn from tools outside the domain</strong>: automation products had already solved many of the structural problems;</li>
+<li><strong>Ship the smallest valuable piece first</strong>, and use it to test the riskiest patterns;</li>
+<li><strong>Design the system, not only the feature</strong>: a reusable structure meant other designers and engineers could extend it easily;</li>
+<li><strong>Design for the high-stakes moment</strong>: in tools like this, the confirmation screen matters as much as the main flow.</li>
+</ul>
+<p>What I would do better:</p>
+<ul>
+<li>Add rule versioning and testing earlier. Every tool I benchmarked had them.</li>
+<li>Measure the success metrics over a longer period after launch.</li>
+</ul>
+    <nav class="case-nav" aria-label="Case studies">
+      <a href="/work/">← All work</a>
+      <a class="next" href="/work/bet-management-ui.html"><span class="muted">Next</span> Bet Management UI →</a>
+    </nav>
+  </article>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-line">Let’s share ideas &amp; discuss ways to collaborate!</p>
+    <p class="foot-links">
+      <a href="mailto:mariameirelesux@gmail.com">mariameirelesux@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mariacarmomeireles/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.figma.com/@mariacameireles" target="_blank" rel="noopener">Figma</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

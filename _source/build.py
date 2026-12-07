@@ -1,13 +1,14 @@
 """Build Maria Meireles' portfolio into _site/.
 
-Run:  python3 build.py
+Run:  python3 _source/build.py   (from the repository root)
 Needs: pip install markdown jinja2 pyyaml
 
-Content lives in:
+Content lives in _source/:
   data/site.yml          home page and Work Journey text
   content/work/*.md      one file per case study (front matter + Markdown)
   content/writing.md     the Writing page
-Images live in images/, the CV and styles in assets/.
+Images live in images/, the CV and styles in assets/ (repository root).
+The built pages (index.html, work/, writing.html, 404.html) are written to the root.
 """
 import re
 import shutil
@@ -17,12 +18,13 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-ROOT = Path(__file__).parent
-OUT = ROOT / "_site"
+SRC = Path(__file__).parent          # _source: templates, content, data
+ROOT = SRC.parent                    # repository root: images, assets, and the built pages
+OUT = ROOT
 IMG_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"]
 
 env = Environment(
-    loader=FileSystemLoader(ROOT / "templates"),
+    loader=FileSystemLoader(SRC / "templates"),
     autoescape=select_autoescape(["html"]),
 )
 
@@ -91,19 +93,15 @@ def render(template, out_path, **ctx):
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    for folder in ["assets", "images"]:
-        if (ROOT / folder).exists():
-            shutil.copytree(ROOT / folder, OUT / folder)
-    (OUT / ".nojekyll").write_text("")
+    # Pages are written straight into the repository root, which GitHub Pages serves.
+    if (OUT / "work").exists():
+        shutil.rmtree(OUT / "work")
 
-    site = yaml.safe_load((ROOT / "data/site.yml").read_text(encoding="utf-8"))
+    site = yaml.safe_load((SRC / "data/site.yml").read_text(encoding="utf-8"))
     env.globals.update(site=site, inline=inline, md=md, img=find_image)
 
     cases = sorted(
-        (read_page(p) for p in (ROOT / "content/work").glob("*.md")),
+        (read_page(p) for p in (SRC / "content/work").glob("*.md")),
         key=lambda c: c["order"],
     )
     by_slug = {c["slug"]: c for c in cases}
@@ -114,7 +112,7 @@ def main():
     render("home.html", "index.html", cases=by_slug, title=None)
     render("journey.html", "work/index.html", cases=by_slug, title="Work Journey", nav="work")
 
-    writing = read_page(ROOT / "content/writing.md")
+    writing = read_page(SRC / "content/writing.md")
     render("page.html", "writing.html", page=writing, title=writing["title"], nav="writing")
     render("404.html", "404.html", title="Page not found")
     print(f"Built {len(cases)} case studies into {OUT}")

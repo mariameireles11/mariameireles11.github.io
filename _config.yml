@@ -1,0 +1,4 @@
+# GitHub Pages serves the ready-made HTML in this folder.
+# Folders starting with "_" (like _source) are not published.
+exclude:
+  - README.md

@@ -4,13 +4,13 @@ Live at **https://mariameireles11.github.io**
 
 ## How to change something
 
-Every change you save on GitHub publishes the site again automatically (about 1–2 minutes).
+Every change you save on GitHub publishes the site again automatically (about 1–2 minutes). Don’t edit the `.html` files directly: they are rebuilt from `_source/`.
 
 | I want to change… | Edit this file |
 | --- | --- |
-| Home page text, Work Journey, contact links | `data/site.yml` |
-| A case study | `content/work/<name>.md` |
-| The Writing page | `content/writing.md` |
+| Home page text, Work Journey, contact links | `_source/data/site.yml` |
+| A case study | `_source/content/work/<name>.md` |
+| The Writing page | `_source/content/writing.md` |
 | Colours, fonts, spacing | `assets/css/site.css` |
 | The CV | replace `assets/Maria-Meireles-Product-Designer-CV.pdf` (same name) |
 
@@ -29,9 +29,8 @@ To replace one, upload a new file with the **same name** (Add file → Upload fi
 ## Preview on your computer (optional)
 ```
 pip install markdown jinja2 pyyaml
-python build.py
-python -m http.server --directory _site 8000
+python _source/build.py
+python -m http.server 8000
 ```
 Then open http://localhost:8000
 
-Last published: 2026-12-07
