@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% set h = site.home %}
+{% block content %}
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="kicker">{{ site.name }} · {{ site.role }} · Porto</p>
+    <h1 class="display">{{ h.headline }}</h1>
+    <p class="intro">{{ inline(h.intro)|safe }}</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span>{{ h.open_to }}</p>
+    <p class="actions">
+      <a class="btn primary" href="mailto:{{ site.email }}">Get in touch</a>
+      <a class="btn" href="{{ site.cv }}" target="_blank" rel="noopener">Download CV</a>
+    </p>
+  </div>
+  {% if img(h.photo) %}<img class="portrait" src="/{{ img(h.photo) }}" alt="Portrait of {{ site.name }}" width="512" height="512">{% endif %}
+</section>
+
+<section class="wrap">
+  <dl class="stats">
+    {% for s in h.stats %}
+    <div><dt>{{ s.value }}</dt><dd>{{ s.label }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="wrap block" id="work">
+  <div class="block-head">
+    <h2 class="label">Selected work</h2>
+    <a class="quiet-link" href="/work/">Work Journey →</a>
+  </div>
+  <ol class="index">
+    {% for slug in h.featured %}{% set c = cases[slug] %}
+    <li>
+      <a class="row" href="/work/{{ c.slug }}.html">
+        <span class="row-num">0{{ loop.index }}</span>
+        <span class="row-text">
+          <span class="row-meta">{{ c.card_meta }}</span>
+          <span class="row-title">{{ c.card_title }}</span>
+          <span class="row-line">{{ c.card_line }}</span>
+        </span>
+        {% set t = img("images/" ~ c.slug ~ "/thumb.png") or img(c.cover) %}{% if t %}<img class="row-thumb" src="/{{ t }}" alt="" loading="lazy">{% endif %}
+        <span class="row-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="also">Also:
+    {% for slug in h.more %}{% set c = cases[slug] %}<a href="/work/{{ c.slug }}.html">{{ c.card_title }}</a> <span class="muted">({{ c.card_meta }})</span> · {% endfor %}<a href="{{ site.templates_url }}" target="_blank" rel="noopener">Free design templates</a>
+  </p>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2 class="label">How I work</h2></div>
+  <ol class="principles">
+    {% for pr in h.principles %}
+    <li><span class="pr-num">0{{ loop.index }}</span><h3>{{ pr.title }}</h3><p class="muted">{{ pr.text }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="wrap block">
+  <div class="block-head">
+    <h2 class="label">What colleagues say</h2>
+    <a class="quiet-link" href="{{ h.testimonials_url }}" target="_blank" rel="noopener">All recommendations →</a>
+  </div>
+  <div class="quotes">
+    {% for t in h.testimonials %}
+    <figure class="quote">
+      <blockquote>“{{ t.quote }}”</blockquote>
+      <figcaption><strong>{{ t.name }}</strong><span class="muted">{{ t.role }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2 class="label">Beyond work</h2></div>
+  <p class="beyond-intro muted">{{ h.beyond_intro }}</p>
+  <ul class="beyond">
+    {% for b in h.beyond %}
+    <li>
+      <h3>{{ b.title }}</h3>
+      <p class="muted">{{ inline(b.text)|safe }}</p>
+      {% if b.link %}<a href="{{ b.link }}"{% if b.link.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ b.link_text }} →</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="small-things muted">{{ inline(h.small_things)|safe }}</p>
+</section>
+{% endblock %}

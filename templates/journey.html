@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set j = site.journey %}
+{% block content %}
+<section class="wrap page-head">
+  <p class="kicker">Work Journey</p>
+  <h1 class="display">Seven years of tools for expert users</h1>
+  <p class="intro muted">{{ j.intro }}</p>
+</section>
+
+<section class="wrap">
+  {% for co in j.companies %}
+  <article class="job">
+    <div class="job-side">
+      <span class="job-dates">{{ co.dates }}</span>
+    </div>
+    <div class="job-main">
+      <h2 class="job-name">{{ co.name }} <span class="tag">{{ co.role }}</span></h2>
+      <p class="muted">{{ inline(co.text)|safe }}</p>
+      <ul class="job-cases">
+        {% for slug in co.cases %}{% set c = cases[slug] %}
+        <li><a class="row row-compact" href="/work/{{ c.slug }}.html">
+          <span class="row-text"><span class="row-title">{{ c.title }}</span><span class="row-line">{{ c.card_line }}</span></span>
+          {% set t = img("images/" ~ c.slug ~ "/thumb.png") or img(c.cover) %}{% if t %}<img class="row-thumb" src="/{{ t }}" alt="" loading="lazy">{% endif %}
+          <span class="row-arrow" aria-hidden="true">→</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </article>
+  {% endfor %}
+
+  <article class="job">
+    <div class="job-side"><span class="job-dates">Earlier</span></div>
+    <div class="job-main">
+      <h2 class="job-name">More games work</h2>
+      <p class="muted">{% for m in j.more_work %}<a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head">
+  <p class="kicker">{{ page.title }}</p>
+  <h1 class="display">{{ page.subtitle }}</h1>
+</section>
+<div class="wrap narrow">
+  <article class="prose">
+    {{ page.body|safe }}
+  </article>
+</div>
+{% endblock %}

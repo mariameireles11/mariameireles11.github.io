@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.name }}, {{ site.role }}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+<meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.name }}">
+<meta property="og:description" content="{{ self.description() }}">
+<link rel="preload" href="/assets/fonts/shippori-mincho-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232e4b71'/><text x='16' y='21' font-family='Georgia' font-size='14' fill='%23fbf6ec' text-anchor='middle'>MM</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/"><span class="seal" aria-hidden="true">MM</span><span>{{ site.name }}</span></a>
+    <nav aria-label="Main">
+      <a href="/work/"{% if nav == 'work' %} aria-current="page"{% endif %}>Work</a>
+      <a href="/writing.html"{% if nav == 'writing' %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ site.cv }}" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-line">{{ site.home.contact }}</p>
+    <p class="foot-links">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{{ site.figma }}" target="_blank" rel="noopener">Figma</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

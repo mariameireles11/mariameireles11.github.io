@@ -1,0 +1,100 @@
+# Text for the home page, navigation and Work Journey.
+# Edit the words between quotes. Markdown works: **bold**, *italic*, [link](url).
+
+name: "Maria Meireles"
+role: "Product Designer"
+email: "mariameirelesux@gmail.com"
+linkedin: "https://www.linkedin.com/in/mariacarmomeireles/"
+figma: "https://www.figma.com/@mariacameireles"
+cv: "/assets/Maria-Meireles-Product-Designer-CV.pdf"
+templates_url: "https://mariameireles.notion.site/970e9f5d7d704d9a83bf55890bc022f3"
+description: "Maria Meireles, Product Designer in Porto. I design back offices, internal tools and data-heavy workflows."
+
+home:
+  headline: "I design the tools people use to run complex operations."
+  hello: "Hi, I’m Maria, a Product Designer from Porto 🇵🇹"
+  intro: "I design back offices, internal tools and data-heavy workflows: for the UK smart-meter network at **Critical Software**, for partners selling on **Farfetch**, and now for traders and risk teams at **Blip, from Flutter**."
+  passion: "I’m passionate about research, good documentation and Design Systems as the backbones of the best user experiences. Lately I’ve also been building AI tools that make research easy for my whole team to find and use."
+  proof: "7 years · Sole designer across 15+ initiatives · Built a Research Hub with AI · Designed a tool still used on the UK smart-meter network"
+  principles:
+    - title: "Research first"
+      text: "I start by watching real work: interviews, workshops and task walkthroughs. The most useful insights come from what people do, not only what they say."
+    - title: "Design the system"
+      text: "Patterns, components and documentation that other designers and engineers can build on, so the next feature is faster than the last."
+    - title: "AI with rigour"
+      text: "I use AI to synthesise research and build working prototypes, and every answer stays traceable to its source."
+  testimonials_url: "https://www.linkedin.com/in/mariacarmomeireles/details/recommendations/"
+  testimonials:
+    - quote: "As the product designer for inventory and availability flows and tools, Maria consistently delivered high-quality solutions that significantly improved efficiency for Farfetch partners. Her ability to break down complex problems into actionable solutions was really impressive."
+      name: "M. M."
+      role: "Product Design Manager · managed Maria at Farfetch"
+    - quote: "She excels at leading the entire design process, from product and user research to game beta testing, consistently placing the user at the center."
+      name: "L. P. C."
+      role: "Design manager · managed Maria at Arkadium"
+    - quote: "She always came to meetings prepared, proactively undertook research projects, managed user testing session, and had a knack for anticipating tricky edgecases before they became an issue."
+      name: "T. J."
+      role: "Product Owner · worked with Maria at Arkadium"
+    - quote: "One of Maria's most significant contributions was re-organizing our design system. She meticulously restructured the methods, making it much easier for other designers to collaborate and contribute."
+      name: "T. M. P."
+      role: "Product Designer · worked with Maria at Farfetch"
+  open_to: "Open to Senior and Lead Product Design roles, remote across Europe."
+  stats:
+    - value: "7 years"
+      label: "designing tools for expert users"
+    - value: "15+"
+      label: "initiatives as the sole designer"
+    - value: "Still live"
+      label: "my learning tool for the UK smart-meter network"
+  photo: "images/home/photo.jpg"
+  featured: [research-hub, bet-management-ui, rules-engine, dcc-boxed]
+  more: [farfetch, live-ops]
+  outside: "📚 I [read](https://www.goodreads.com/user/show/182451317-maria-meireles) and write fiction, and [published my first book](https://cordeldeprata.pt/livraria/nem-todos-os-passaros-querem-voar/) this year · 🍵 I write haiku and keep a [tea journal](https://carmooo.substack.com/) · 🏺 I *try* ceramics · 🧘‍♀️ Yoga · 🐉 DM of a D&D group · 🇯🇵 Learning Japanese"
+  contact: "Let’s share ideas & discuss ways to collaborate!"
+  beyond_intro: "Outside work I write, taste tea and run a D&D group. The same habits show up in my design work: storytelling in research reports, facilitation in workshops, and patience with detail."
+  beyond:
+    - title: "Author"
+      text: "My first novel, *Nem todos os pássaros querem voar*, a nature-themed story in Portuguese, published by Cordel d'Prata."
+      link: "https://cordeldeprata.pt/livraria/nem-todos-os-passaros-querem-voar/"
+      link_text: "See the book"
+    - title: "Tea journal & haiku"
+      text: "I taste teas, write haiku about them, and share the notes on my Substack. I even built my own tasting app for it."
+      link: "https://carmooo.substack.com/"
+      link_text: "Read the journal"
+    - title: "Games UX writer"
+      text: "UX reviews and redesigns of game interfaces, published by the videogame magazine SUPERJUMP."
+      link: "/writing.html"
+      link_text: "Read the articles"
+    - title: "Dungeon Master"
+      text: "I run a D&D group: preparing a story, reading the room and keeping everyone involved. Good practice for any workshop."
+  small_things: "Also: ceramics (I *try*), yoga and learning Japanese."
+
+journey:
+  intro: "Seven years designing tools for expert users, newest first."
+  companies:
+    - name: "Blip, from Flutter"
+      dates: "2024 – today"
+      role: "Product Designer"
+      text: "Internal tools that trading and risk teams use to protect the sportsbook in real time: rules engines, bulk actions, search and data-heavy tables. I also lead our research and build AI skills that make it easy for the whole team to find and use."
+      cases: [research-hub, rules-engine, bet-management-ui]
+    - name: "Arkadium"
+      dates: "2022 – 2024"
+      role: "UX Designer"
+      text: "Live ops features and full development cycles for new games. My favourite part was building a **UX Live Ops library**: reusable patterns that made every new feature faster and more consistent."
+      cases: [live-ops]
+    - name: "Farfetch"
+      dates: "2021 – 2022"
+      role: "Product Designer"
+      text: "Back office for partners' stock and product management: the tools partners use to make a product available online. I also dedicated time to the Design System and Documentation Guild."
+      cases: [farfetch]
+    - name: "Critical Software"
+      dates: "2019 – 2021"
+      role: "UX/UI Designer · Energy"
+      text: "I started my design career in the Energy department, on software for water and energy companies and for [DCC](https://www.smartdcc.co.uk/), the company that runs the UK's national smart-meter network."
+      cases: [dcc-boxed]
+  more_work:
+    - name: "Journey Match’s games"
+      image: "images/journey/journey-match.png"
+      url: "https://mariameireles.notion.site/4baafc95ff4f4bfa93846dc12cf7b9cc"
+    - name: "Solitaire Kitchen"
+      image: "images/journey/solitaire-kitchen.png"
+      url: "https://mariameireles.notion.site/e2b4ef1e021a4ded84e0d29a96995292"

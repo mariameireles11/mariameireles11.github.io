@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block description %}{{ page.subtitle }}{% endblock %}
+{% block content %}
+<section class="wrap case-head">
+  <a class="back" href="/work/">← Work Journey</a>
+  <p class="kicker">{{ page.meta }}</p>
+  <h1 class="display">{{ page.headline }}</h1>
+  <p class="intro muted">{{ page.subtitle }}</p>
+</section>
+
+{% if img(page.cover) %}
+<div class="wrap"><img class="hero-shot" src="/{{ img(page.cover) }}" alt=""></div>
+{% endif %}
+
+<div class="wrap case-layout">
+  <aside class="details" aria-label="Project details">
+    <dl>
+      <div><dt>Context</dt><dd>{{ page.context }}</dd></div>
+      <div><dt>My role</dt><dd>{{ page.role }}</dd></div>
+      <div><dt>{{ page.team_label or "Team" }}</dt><dd>{{ page.team }}</dd></div>
+      {% if page.scope %}<div><dt>Scope</dt><dd>{{ page.scope }}</dd></div>{% endif %}
+      {% if page.timeline %}<div><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>{% endif %}
+    </dl>
+    <div class="outcome">
+      <span class="outcome-label">Outcome</span>
+      <p>{{ page.outcome }}</p>
+    </div>
+  </aside>
+
+  <article class="prose">
+    {{ page.body|safe }}
+    <nav class="case-nav" aria-label="Case studies">
+      <a href="/work/">← All work</a>
+      {% if page.next_case %}<a class="next" href="/work/{{ page.next_case.slug }}.html"><span class="muted">Next</span> {{ page.next_case.title }} →</a>{% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}
